@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPATS Weekly Report — May 17–21, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:#1a56db; --blue-light:#ebf0fd;
+    --green:#166534; --green-bg:#dcfce7;
+    --red:#991b1b;   --red-bg:#fee2e2;
+    --amber:#92400e; --amber-bg:#fef3c7;
+    --border:#e2e6ed; --surface:#f8f9fb;
+    --text:#111827;  --muted:#6b7280;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#fff;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;}
+  .wrap{max-width:1140px;margin:0 auto;padding:32px 20px;}
+
+  header{border-left:4px solid var(--blue);padding-left:14px;margin-bottom:28px;}
+  header .tag{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:4px;}
+  header h1{font-size:20px;font-weight:700;}
+  header p{color:var(--muted);font-size:11px;margin-top:3px;}
+
+  nav{display:flex;border-bottom:1px solid var(--border);margin-bottom:24px;overflow-x:auto;}
+  .tab{padding:9px 15px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:all .15s;}
+  .tab:hover{color:var(--blue);}
+  .tab.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600;}
+
+  .sec{display:none;}.sec.on{display:block;animation:fi .2s ease;}
+  @keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:22px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:13px 15px;}
+  .card .v{font-size:24px;font-weight:700;line-height:1;margin-bottom:2px;}
+  .card .l{font-size:10px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.06em;}
+  .cb .v{color:var(--blue)}.cg .v{color:var(--green)}.cr .v{color:var(--red)}
+
+  .sh{font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.09em;border-bottom:1px solid var(--border);padding-bottom:5px;margin-bottom:12px;margin-top:2px;}
+
+  .tw{overflow-x:auto;border:1px solid var(--border);border-radius:6px;margin-bottom:24px;}
+  table{width:100%;border-collapse:collapse;}
+  thead tr{background:var(--surface);}
+  th{padding:8px 12px;text-align:left;font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
+  td{padding:8px 12px;border-bottom:1px solid var(--border);font-size:12px;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:#f0f4ff;}
+  td.nw{white-space:nowrap;}
+
+  .pill{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;background:var(--blue-light);color:var(--blue);}
+  .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;}
+  .bg{background:var(--green-bg);color:var(--green);}
+  .br{background:var(--red-bg);color:var(--red);}
+  .ba{background:var(--amber-bg);color:var(--amber);}
+
+  .bw{display:flex;align-items:center;gap:7px;min-width:90px;}
+  .bb{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+  .bf{height:100%;border-radius:3px;}
+  .bp{font-size:12px;font-weight:600;width:32px;text-align:right;}
+
+  .pp{color:var(--green);font-weight:600;}
+  .pf{color:var(--red);font-weight:600;}
+  .rt{color:var(--muted);font-size:11px;}
+
+  .tlwrap{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:16px;margin-bottom:24px;}
+  .tlrow{display:grid;grid-template-columns:110px 1fr;align-items:center;margin-bottom:5px;}
+  .tll{font-size:10px;font-weight:600;color:var(--muted);line-height:1.4;}
+  .tld{display:flex;gap:3px;flex-wrap:wrap;}
+  .dot{width:12px;height:12px;border-radius:50%;cursor:pointer;flex-shrink:0;transition:transform .1s;}
+  .dot:hover{transform:scale(1.7);position:relative;z-index:5;}
+  .dp{background:var(--green)}.df{background:var(--red)}.dw{background:#d97706}.dn{background:#d1d5db;border:1px solid #9ca3af;}
+  .leg{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;}
+  .li{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);}
+  .ld{width:10px;height:10px;border-radius:50%;}
+
+  .tt{position:fixed;background:#fff;border:1px solid var(--blue);padding:7px 11px;border-radius:5px;font-size:11px;z-index:999;pointer-events:none;line-height:1.8;box-shadow:0 4px 14px rgba(0,0,0,.1);display:none;min-width:170px;}
+
+  .env-block{margin-bottom:30px;}
+</style>
+</head>
+<body>
+<div class="tt" id="tt"></div>
+<div class="wrap">
+
+  <header>
+    <div class="tag">CPATS Weekly Report</div>
+    <h1>May 17–21, 2026</h1>
+    <p>Global CPATs &nbsp;·&nbsp; Global Regression &nbsp;·&nbsp; China CPATs &nbsp;·&nbsp; China Regression</p>
+  </header>
+
+  <nav>
+    <div class="tab on"  onclick="go('ov',this)">Overview</div>
+    <div class="tab" onclick="go('ei',this)">Env Issues</div>
+    <div class="tab" onclick="go('gc',this)">Global CPATs</div>
+    <div class="tab" onclick="go('gr',this)">Global Regression</div>
+    <div class="tab" onclick="go('cc',this)">China CPATs</div>
+    <div class="tab" onclick="go('cr',this)">China Regression</div>
+  </nav>
+
+  <!-- ENV ISSUES -->
+  <div class="sec" id="sec-ei">
+    <div class="cards">
+      <div class="card cr"><div class="v">2</div><div class="l">Open</div></div>
+      <div class="card cb"><div class="v">1</div><div class="l">Ready for Dev</div></div>
+      <div class="card cg"><div class="v">1</div><div class="l">Resolved</div></div>
+    </div>
+
+    <div class="sh">Active Environment Issues</div>
+    <div class="tw"><table>
+      <thead><tr><th>Ticket</th><th>Issue Summary</th><th>Suite / ENV</th><th>Created</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="nw"><a href="https://cloud.jira.aligntech.com/browse/ME-5862" target="_blank" style="color:var(--blue);font-weight:600;text-decoration:none">ME-5862 ↗</a></td><td>Repeated Splunk API failures causing test automation retries to exceed their limit</td><td class="nw">Global Regression<br><span class="rt">All ENVs</span></td><td class="nw rt">6 May 2026</td><td><span class="badge bg">In Progress</span></td><td>Stabilized after monitoring updates. Still not closed - RCA to be written.</td></tr>
+        <tr><td class="nw"><a href="https://cloud.jira.aligntech.com/browse/PLMIO-1526" target="_blank" style="color:var(--blue);font-weight:600;text-decoration:none">PLMIO-1526 ↗</a></td><td>Sent to Fab tag not appearing after treatment approval in Poland plant orders</td><td class="nw">Global Regression<br><span class="rt">PPR</span></td><td class="nw rt">14 May 2026</td><td><span class="badge ba">Ready for Dev</span></td><td>Intermittent issue. Permanent fix pending.</td></tr>
+        <tr><td class="nw"><a href="https://cloud.jira.aligntech.com/browse/PLMIO-1539" target="_blank" style="color:var(--blue);font-weight:600;text-decoration:none">PLMIO-1539 ↗</a></td><td>Sent to Fab status update not reflecting in ACS after fab workflow runs</td><td class="nw">Global Regression<br><span class="rt">QAS, All ENVs</span></td><td class="nw rt">22 May 2026</td><td><span class="badge br">Ready for Dev</span></td><td>Not Reproducible. Investigation ongoing.</td></tr>
+        <tr><td class="nw"><a href="https://cloud.jira.aligntech.com/browse/IDS-112509" target="_blank" style="color:var(--blue);font-weight:600;text-decoration:none">IDS-112509 ↗</a></td><td>Sales orders failing to generate, causing all China test executions to fail</td><td class="nw">China CPATs 3.0<br><span class="rt">QAS_CN</span></td><td class="nw rt">20 May 2026</td><td><span class="badge bg">Open</span></td><td>Fixed on the same day. Directly caused the 0% result on 5/20.</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="sh">Test Impact Summary</div>
+    <div class="tw"><table>
+      <thead><tr><th>Date &amp; Time</th><th>ENV</th><th>Suite</th><th>% Pass</th><th>Ticket</th><th>Impact</th></tr></thead>
+      <tbody>
+        <tr><td class="nw">5/18 11:01 PM to 5:01 PM</td><td><span class="pill">QAT</span></td><td>Global CPATs</td><td><span class="badge br">20%</span></td><td><span class="rt">under review</span></td><td>FAB Download Execption(No tickets required)</td></tr>
+        <tr><td class="nw">5/20 all 4 runs</td><td><span class="pill">QAS_CN</span></td><td>China CPATs</td><td><span class="badge br">0%</span></td><td><a href="https://cloud.jira.aligntech.com/browse/IDS-112509" target="_blank" style="color:var(--blue);text-decoration:none">IDS-112509 ↗</a></td><td>Sales order failure, resolved the same day</td></tr>
+        <tr><td class="nw">5/20 9:02 AM</td><td><span class="pill">QAS_CN</span></td><td>China Regression</td><td><span class="badge br">0%</span></td><td><a href="https://cloud.jira.aligntech.com/browse/IDS-112509" target="_blank" style="color:var(--blue);text-decoration:none">IDS-112509 ↗</a></td><td>All test cases failed due to the same sales order issue</td></tr>
+        <tr><td class="nw">5/21 9:02 AM</td><td><span class="pill">QAS_CN</span></td><td>China Regression</td><td><span class="badge br">0%</span></td><td><a href="https://cloud.jira.aligntech.com/browse/PLMIO-1539" target="_blank" style="color:var(--blue);text-decoration:none">PLMIO-1539 ↗</a></td><td>All test cases failed, investigation in progress</td></tr>
+        <tr><td class="nw">5/19 to 5/21 PM</td><td><span class="pill">PPR</span></td><td>Global CPATs</td><td><span class="badge ba">0 to 66%</span></td><td><a href="https://cloud.jira.aligntech.com/browse/PLMIO-1526" target="_blank" style="color:var(--blue);text-decoration:none">PLMIO-1526 ↗</a></td><td>Degraded pass rates linked to the Poland fab tag issue</td></tr>
+        <tr><td class="nw">5/21 5:01 PM</td><td><span class="pill">PPR</span></td><td>Global CPATs</td><td><span class="badge br">0%</span></td><td><span class="rt">under review</span></td><td>PPR Maintainence</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="sec on" id="sec-ov">
+    <div class="cards">
+      <div class="card cb"><div class="v" id="ov-tot">—</div><div class="l">Total Runs</div></div>
+      <div class="card cg"><div class="v" id="ov-avg">—</div><div class="l">Avg Pass Rate</div></div>
+      <div class="card cr"><div class="v" id="ov-b80">—</div><div class="l">Below 80%</div></div>
+      <div class="card cr"><div class="v" id="ov-z">—</div><div class="l">Zero % Outages</div></div>
+    </div>
+
+    <div class="sh">Suite Summary</div>
+    <div class="tw"><table id="ov-tbl">
+      <thead><tr><th>Suite</th><th>ENV</th><th>Runs</th><th>Avg % Pass</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+
+    <div class="sh">Run Timeline — hover dots for details</div>
+    <div class="leg">
+      <div class="li"><div class="ld" style="background:var(--green)"></div>≥ 80%</div>
+      <div class="li"><div class="ld" style="background:#d97706"></div>50 – 79%</div>
+      <div class="li"><div class="ld" style="background:var(--red)"></div>&lt; 50%</div>
+      <div class="li"><div class="ld" style="background:#d1d5db;border:1px solid #9ca3af"></div>N/A</div>
+    </div>
+    <div class="tlwrap" id="ov-tl"></div>
+  </div>
+
+  <!-- GLOBAL CPATs -->
+  <div class="sec" id="sec-gc">
+    <div class="cards">
+      <div class="card cb"><div class="v">5</div><div class="l">Test Cases / Env</div></div>
+      <div class="card cb"><div class="v">4</div><div class="l">Runs / Day</div></div>
+      <div class="card cb"><div class="v">QAS · QAT · PPR</div><div class="l">Environments</div></div>
+    </div>
+    <div id="gc-qas" class="env-block"></div>
+    <div id="gc-qat" class="env-block"></div>
+    <div id="gc-ppr" class="env-block"></div>
+  </div>
+
+  <!-- GLOBAL REGRESSION -->
+  <div class="sec" id="sec-gr">
+    <div class="cards">
+      <div class="card cb"><div class="v">23</div><div class="l">Test Cases / Env</div></div>
+      <div class="card cb"><div class="v">1</div><div class="l">Run / Day</div></div>
+      <div class="card cb"><div class="v">QAS · QAT · PPR</div><div class="l">Environments</div></div>
+    </div>
+    <div id="gr-qas" class="env-block"></div>
+    <div id="gr-qat" class="env-block"></div>
+    <div id="gr-ppr" class="env-block"></div>
+  </div>
+
+  <!-- CHINA CPATs -->
+  <div class="sec" id="sec-cc">
+    <div class="cards">
+      <div class="card cb"><div class="v">2</div><div class="l">Test Cases / Country</div></div>
+      <div class="card cb"><div class="v">4</div><div class="l">Runs / Day</div></div>
+      <div class="card cb"><div class="v">SI-R3096</div><div class="l">Shared Test Cycle</div></div>
+    </div>
+    <div id="cc-qas" class="env-block"></div>
+    <div id="cc-qat" class="env-block"></div>
+    <div id="cc-ppr" class="env-block"></div>
+  </div>
+
+  <!-- CHINA REGRESSION -->
+  <div class="sec" id="sec-cr">
+    <div class="cards">
+      <div class="card cb"><div class="v">4</div><div class="l">Test Cases / Env</div></div>
+      <div class="card cb"><div class="v">1</div><div class="l">Run / Day</div></div>
+      <div class="card cb"><div class="v">QAS · QAT · PPR</div><div class="l">Environments</div></div>
+    </div>
+    <div id="cr-qas" class="env-block"></div>
+    <div id="cr-qat" class="env-block"></div>
+    <div id="cr-ppr" class="env-block"></div>
+  </div>
+
+</div>
+<script>
+const D = {
+  gc:{
+    QAS:[
+      {d:'5/21/2026 10:13 PM',p:100,rt:'N/A'},{d:'5/21/2026 9:49 PM',p:80,rt:'N/A'},
+      {d:'5/21/2026 5:01 PM',p:80,rt:'N/A'},{d:'5/21/2026 11:01 AM',p:80,rt:'N/A'},
+      {d:'5/21/2026 5:01 AM',p:80,rt:'N/A'},
+      {d:'5/20/2026 11:01 PM',p:100,rt:'12m'},{d:'5/20/2026 5:01 PM',p:80,rt:'23m'},
+      {d:'5/20/2026 11:01 AM',p:80,rt:'43m'},{d:'5/20/2026 5:01 AM',p:80,rt:'28m'},
+      {d:'5/19/2026 11:02 PM',p:80,rt:'39m'},{d:'5/19/2026 5:01 PM',p:80,rt:'23m'},
+      {d:'5/19/2026 11:01 AM',p:80,rt:'43m'},{d:'5/19/2026 5:12 AM',p:80,rt:'39m'},
+      {d:'5/19/2026 5:01 AM',p:80,rt:'38m'},
+      {d:'5/18/2026 11:01 PM',p:80,rt:'25m'},{d:'5/18/2026 5:01 PM',p:80,rt:'37m'},
+      {d:'5/18/2026 11:02 AM',p:80,rt:'40m'},{d:'5/18/2026 5:01 AM',p:80,rt:'40m'},
+      {d:'5/17/2026 11:01 PM',p:80,rt:'24m'},{d:'5/17/2026 5:01 PM',p:60,rt:'39m'},
+      {d:'5/17/2026 11:01 AM',p:80,rt:'40m'},{d:'5/17/2026 5:01 AM',p:60,rt:'39m'},
+    ],
+    QAT:[
+      {d:'5/21/2026 5:01 PM',p:60,rt:'N/A'},{d:'5/21/2026 11:01 AM',p:80,rt:'N/A'},
+      {d:'5/21/2026 5:01 AM',p:60,rt:'N/A'},
+      {d:'5/20/2026 11:01 PM',p:100,rt:'16m'},{d:'5/20/2026 5:01 PM',p:80,rt:'41m'},
+      {d:'5/20/2026 11:01 AM',p:80,rt:'44m'},{d:'5/20/2026 5:01 AM',p:80,rt:'42m'},
+      {d:'5/19/2026 11:01 PM',p:80,rt:'42m'},{d:'5/19/2026 5:01 PM',p:80,rt:'41m'},
+      {d:'5/19/2026 11:01 AM',p:80,rt:'42m'},{d:'5/19/2026 5:16 AM',p:80,rt:'43m'},
+      {d:'5/19/2026 5:01 AM',p:80,rt:'41m'},
+      {d:'5/18/2026 11:01 PM',p:20,rt:'42m'},{d:'5/18/2026 5:01 PM',p:20,rt:'45m'},
+      {d:'5/18/2026 11:01 AM',p:80,rt:'44m'},{d:'5/18/2026 5:01 AM',p:80,rt:'41m'},
+      {d:'5/17/2026 11:01 PM',p:80,rt:'48m'},{d:'5/17/2026 5:01 PM',p:80,rt:'42m'},
+      {d:'5/17/2026 11:01 AM',p:80,rt:'43m'},{d:'5/17/2026 5:01 AM',p:80,rt:'42m'},
+    ],
+    PPR:[
+      {d:'5/21/2026 5:01 PM',p:0,rt:'N/A'},{d:'5/21/2026 11:01 AM',p:80,rt:'N/A'},
+      {d:'5/21/2026 5:01 AM',p:60,rt:'N/A'},
+      {d:'5/20/2026 11:01 PM',p:66,rt:'17m'},{d:'5/20/2026 5:01 PM',p:40,rt:'39m'},
+      {d:'5/20/2026 11:01 AM',p:60,rt:'23m'},{d:'5/20/2026 5:01 AM',p:80,rt:'26m'},
+      {d:'5/19/2026 11:01 PM',p:60,rt:'38m'},{d:'5/19/2026 5:01 PM',p:40,rt:'41m'},
+      {d:'5/19/2026 11:01 AM',p:60,rt:'28m'},{d:'5/19/2026 5:17 AM',p:60,rt:'30m'},
+      {d:'5/19/2026 5:01 AM',p:60,rt:'38m'},
+      {d:'5/18/2026 11:01 PM',p:80,rt:'39m'},{d:'5/18/2026 5:01 PM',p:60,rt:'39m'},
+      {d:'5/18/2026 11:01 AM',p:60,rt:'40m'},{d:'5/18/2026 5:01 AM',p:80,rt:'39m'},
+      {d:'5/17/2026 11:01 PM',p:80,rt:'41m'},{d:'5/17/2026 5:01 PM',p:80,rt:'38m'},
+      {d:'5/17/2026 11:01 AM',p:80,rt:'40m'},{d:'5/17/2026 5:01 AM',p:60,rt:'41m'},
+    ],
+  },
+  gr:{
+    QAS:[
+      {d:'5/21/2026 9:00 AM',pass:21,fail:2,p:91,rt:'1h 46m'},
+      {d:'5/20/2026 9:02 AM',pass:19,fail:4,p:82,rt:'43m'},
+      {d:'5/19/2026 9:01 AM',pass:21,fail:2,p:91,rt:'1h 51m'},
+      {d:'5/18/2026 9:01 AM',pass:21,fail:2,p:91,rt:'1h 29m'},
+      {d:'5/17/2026 9:02 AM',pass:22,fail:1,p:95,rt:'1h 58m'},
+    ],
+    QAT:[
+      {d:'5/21/2026 9:09 AM',pass:21,fail:2,p:91,rt:'1h 39m'},
+      {d:'5/20/2026 9:04 AM',pass:16,fail:7,p:69,rt:'42m'},
+      {d:'5/19/2026 9:02 AM',pass:21,fail:2,p:91,rt:'1h 28m'},
+      {d:'5/18/2026 9:01 AM',pass:20,fail:3,p:86,rt:'1h 31m'},
+      {d:'5/17/2026 9:02 AM',pass:20,fail:3,p:86,rt:'1h 56m'},
+    ],
+    PPR:[
+      {d:'5/21/2026 9:01 AM',pass:19,fail:4,p:82,rt:'1h 34m'},
+      {d:'5/20/2026 9:03 AM',pass:19,fail:4,p:82,rt:'30m'},
+      {d:'5/19/2026 9:02 AM',pass:20,fail:3,p:86,rt:'1h 50m'},
+      {d:'5/18/2026 9:01 AM',pass:17,fail:6,p:73,rt:'1h 54m'},
+      {d:'5/17/2026 9:02 AM',pass:18,fail:5,p:78,rt:'1h 31m'},
+    ],
+  },
+  cc:{
+    QAS_CN:[
+      {d:'5/21/2026 5:02 PM',p:100,rt:'N/A'},{d:'5/21/2026 11:02 AM',p:100,rt:'N/A'},
+      {d:'5/21/2026 5:02 AM',p:100,rt:'N/A'},
+      {d:'5/20/2026 11:02 PM',p:0,rt:'14m'},{d:'5/20/2026 5:01 PM',p:0,rt:'13m'},
+      {d:'5/20/2026 11:02 AM',p:0,rt:'14m'},{d:'5/20/2026 5:02 AM',p:0,rt:'14m'},
+      {d:'5/19/2026 11:02 PM',p:100,rt:'44m'},{d:'5/19/2026 5:02 PM',p:100,rt:'35m'},
+      {d:'5/19/2026 11:02 AM',p:100,rt:'34m'},{d:'5/19/2026 5:16 AM',p:100,rt:'3h 0m'},
+      {d:'5/19/2026 5:02 AM',p:100,rt:'3h 0m'},
+      {d:'5/18/2026 11:02 PM',p:100,rt:'3h 0m'},{d:'5/18/2026 5:02 PM',p:100,rt:'3h 0m'},
+      {d:'5/18/2026 11:02 AM',p:100,rt:'3h 0m'},{d:'5/18/2026 5:02 AM',p:100,rt:'3h 0m'},
+      {d:'5/17/2026 11:01 PM',p:100,rt:'3h 0m'},{d:'5/17/2026 5:02 PM',p:100,rt:'3h 0m'},
+      {d:'5/17/2026 11:02 AM',p:100,rt:'3h 0m'},{d:'5/17/2026 5:02 AM',p:100,rt:'3h 0m'},
+    ],
+    QAT_CN:[
+      {d:'5/21/2026 5:01 PM',p:100,rt:'38m'},{d:'5/21/2026 11:01 AM',p:100,rt:'N/A'},
+      {d:'5/21/2026 5:01 AM',p:100,rt:'44m'},
+      {d:'5/20/2026 11:01 PM',p:100,rt:'38m'},{d:'5/20/2026 5:01 PM',p:100,rt:'38m'},
+      {d:'5/20/2026 11:01 AM',p:100,rt:'36m'},{d:'5/20/2026 5:01 AM',p:100,rt:'35m'},
+      {d:'5/19/2026 11:01 PM',p:100,rt:'38m'},{d:'5/19/2026 5:01 PM',p:100,rt:'37m'},
+      {d:'5/19/2026 11:01 AM',p:100,rt:'37m'},{d:'5/19/2026 5:17 AM',p:100,rt:'3h 0m'},
+      {d:'5/19/2026 5:01 AM',p:50,rt:'3h 0m'},
+      {d:'5/18/2026 11:01 PM',p:100,rt:'3h 0m'},{d:'5/18/2026 5:01 PM',p:100,rt:'3h 0m'},
+      {d:'5/18/2026 11:01 AM',p:100,rt:'3h 0m'},{d:'5/18/2026 5:01 AM',p:100,rt:'3h 0m'},
+      {d:'5/17/2026 11:01 PM',p:100,rt:'3h 0m'},{d:'5/17/2026 5:01 PM',p:100,rt:'3h 0m'},
+      {d:'5/17/2026 11:01 AM',p:100,rt:'3h 0m'},{d:'5/17/2026 5:01 AM',p:100,rt:'3h 0m'},
+    ],
+    PPR_CN:[
+      {d:'5/21/2026 5:02 PM',p:100,rt:'18m'},{d:'5/21/2026 11:01 AM',p:100,rt:'39m'},
+      {d:'5/21/2026 5:01 AM',p:100,rt:'32m'},
+      {d:'5/20/2026 11:02 PM',p:100,rt:'32m'},{d:'5/20/2026 5:01 PM',p:100,rt:'34m'},
+      {d:'5/20/2026 11:02 AM',p:100,rt:'33m'},{d:'5/20/2026 5:02 AM',p:100,rt:'34m'},
+      {d:'5/19/2026 11:02 PM',p:100,rt:'33m'},{d:'5/19/2026 5:02 PM',p:100,rt:'33m'},
+      {d:'5/19/2026 11:01 AM',p:100,rt:'32m'},{d:'5/19/2026 5:13 AM',p:100,rt:'3h 0m'},
+      {d:'5/19/2026 5:01 AM',p:100,rt:'3h 0m'},
+      {d:'5/18/2026 11:01 PM',p:100,rt:'3h 0m'},{d:'5/18/2026 5:01 PM',p:100,rt:'3h 0m'},
+      {d:'5/18/2026 11:01 AM',p:100,rt:'3h 0m'},{d:'5/18/2026 5:02 AM',p:100,rt:'3h 0m'},
+      {d:'5/17/2026 11:01 PM',p:100,rt:'3h 0m'},{d:'5/17/2026 5:03 PM',p:100,rt:'3h 0m'},
+      {d:'5/17/2026 11:01 AM',p:100,rt:'3h 0m'},{d:'5/17/2026 5:02 AM',p:100,rt:'3h 0m'},
+    ],
+  },
+  cr:{
+    QAS_CN:[
+      {d:'5/21/2026 9:02 AM',pass:0,fail:0,p:0,rt:'N/A'},
+      {d:'5/20/2026 9:02 AM',pass:0,fail:4,p:0,rt:'14m'},
+      {d:'5/19/2026 9:02 AM',pass:4,fail:0,p:100,rt:'1h 27m'},
+      {d:'5/18/2026 9:01 AM',pass:4,fail:0,p:100,rt:'1h 32m'},
+      {d:'5/17/2026 9:02 AM',pass:4,fail:0,p:100,rt:'1h 23m'},
+    ],
+    QAT_CN:[
+      {d:'5/21/2026 9:07 AM',pass:4,fail:0,p:100,rt:'1h 12m'},
+      {d:'5/20/2026 9:04 AM',pass:4,fail:0,p:100,rt:'21m'},
+      {d:'5/19/2026 9:00 AM',pass:4,fail:0,p:100,rt:'51m'},
+      {d:'5/18/2026 9:01 AM',pass:4,fail:0,p:100,rt:'1h 7m'},
+      {d:'5/17/2026 9:02 AM',pass:4,fail:0,p:100,rt:'58m'},
+    ],
+    PPR_CN:[
+      {d:'5/21/2026 9:03 AM',pass:4,fail:0,p:100,rt:'1h 1m'},
+      {d:'5/20/2026 9:03 AM',pass:4,fail:0,p:100,rt:'21m'},
+      {d:'5/19/2026 9:01 AM',pass:4,fail:0,p:100,rt:'1h 13m'},
+      {d:'5/18/2026 9:01 AM',pass:4,fail:0,p:100,rt:'1h 36m'},
+      {d:'5/17/2026 9:02 AM',pass:4,fail:0,p:100,rt:'1h 5m'},
+    ],
+  }
+};
+
+// ── helpers ──────────────────────────────────────────────────
+function avg(runs){const v=runs.filter(r=>r.p!==null);return v.length?Math.round(v.reduce((s,r)=>s+r.p,0)/v.length):null;}
+function pc(p){return p===null?'#9ca3af':p>=80?'var(--green)':p>=50?'#d97706':'var(--red)';}
+function dc(p){return p===null?'dn':p>=80?'dp':p>=50?'dw':'df';}
+function bar(p){
+  if(p===null)return '<span style="color:#9ca3af;font-size:11px">N/A</span>';
+  const c=pc(p);
+  return `<div class="bw"><div class="bb"><div class="bf" style="width:${p}%;background:${c}"></div></div><span class="bp" style="color:${c}">${p}%</span></div>`;
+}
+
+// parse runtime string to minutes
+function toMin(rt){
+  if(!rt||rt==='N/A')return null;
+  if(rt.includes('h')){
+    const m=rt.match(/(\d+)h\s*(\d+)?m?/);
+    return m?parseInt(m[1])*60+(parseInt(m[2])||0):null;
+  }
+  const m=rt.match(/(\d+)m/);return m?parseInt(m[1]):null;
+}
+function fmtMin(m){if(m===null)return'N/A';if(m>=60)return Math.floor(m/60)+'h '+(m%60)+'m';return m+'m';}
+
+// ── CPATs block ──────────────────────────────────────────────
+function cpatsBlock(id,env,runs){
+  const el=document.getElementById(id);if(!el)return;
+  const a=avg(runs),out=runs.filter(r=>r.p===0).length;
+  const rows=runs.map(r=>`<tr>
+    <td class="nw">${r.d}</td>
+    <td><span class="pill">${env}</span></td>
+    <td>${bar(r.p)}</td>
+    <td class="rt nw">${r.rt}</td>
+  </tr>`).join('');
+  el.innerHTML=`<div class="sh">${env}</div>
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-bottom:12px">
+    <div class="card cg"><div class="v">${a!==null?a+'%':'N/A'}</div><div class="l">Avg Pass</div></div>
+    <div class="card ${out>0?'cr':'cg'}"><div class="v">${out}</div><div class="l">Outages (0%)</div></div>
+    <div class="card cb"><div class="v">${runs.length}</div><div class="l">Total Runs</div></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Date &amp; Time (PST)</th><th>ENV</th><th>% Pass</th><th>Runtime</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+// ── Regression block ─────────────────────────────────────────
+function regBlock(id,env,runs){
+  const el=document.getElementById(id);if(!el)return;
+  const a=avg(runs),out=runs.filter(r=>r.p===0).length;
+  const rows=runs.map(r=>`<tr>
+    <td class="nw">${r.d}</td>
+    <td><span class="pill">${env}</span></td>
+    <td>${r.pass!==null?`<span class="pp">↑ ${r.pass}</span> / <span class="pf">↓ ${r.fail}</span>`:'—'}</td>
+    <td>${bar(r.p)}</td>
+    <td class="rt nw">${r.rt}</td>
+  </tr>`).join('');
+  el.innerHTML=`<div class="sh">${env}</div>
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-bottom:12px">
+    <div class="card cg"><div class="v">${a!==null?a+'%':'N/A'}</div><div class="l">Avg Pass</div></div>
+    <div class="card ${out>0?'cr':'cg'}"><div class="v">${out}</div><div class="l">Outages (0%)</div></div>
+    <div class="card cb"><div class="v">${runs.length}</div><div class="l">Total Runs</div></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Date &amp; Time (PST)</th><th>ENV</th><th>Pass / Fail</th><th>% Pass</th><th>Runtime</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+// ── Overview ─────────────────────────────────────────────────
+function buildOv(){
+  const suites=[
+    {lbl:'Global CPATs', env:'QAS',    runs:D.gc.QAS},
+    {lbl:'Global CPATs', env:'QAT',    runs:D.gc.QAT},
+    {lbl:'Global CPATs', env:'PPR',    runs:D.gc.PPR},
+    {lbl:'Global Reg',   env:'QAS',    runs:D.gr.QAS},
+    {lbl:'Global Reg',   env:'QAT',    runs:D.gr.QAT},
+    {lbl:'Global Reg',   env:'PPR',    runs:D.gr.PPR},
+    {lbl:'China CPATs',  env:'QAS_CN', runs:D.cc.QAS_CN},
+    {lbl:'China CPATs',  env:'QAT_CN', runs:D.cc.QAT_CN},
+    {lbl:'China CPATs',  env:'PPR_CN', runs:D.cc.PPR_CN},
+    {lbl:'China Reg',    env:'QAS_CN', runs:D.cr.QAS_CN},
+    {lbl:'China Reg',    env:'QAT_CN', runs:D.cr.QAT_CN},
+    {lbl:'China Reg',    env:'PPR_CN', runs:D.cr.PPR_CN},
+  ];
+
+  let tot=0,allp=[],b80=0,z=0;
+  suites.forEach(s=>{tot+=s.runs.length;s.runs.forEach(r=>{if(r.p!==null){allp.push(r.p);if(r.p<80)b80++;if(r.p===0)z++;}});});
+  document.getElementById('ov-tot').textContent=tot;
+  document.getElementById('ov-avg').textContent=(allp.length?Math.round(allp.reduce((a,b)=>a+b,0)/allp.length):0)+'%';
+  document.getElementById('ov-b80').textContent=b80;
+  document.getElementById('ov-z').textContent=z;
+
+  // Suite summary table (simple)
+  document.querySelector('#ov-tbl tbody').innerHTML=suites.map(s=>{
+    const a=avg(s.runs);
+    return `<tr>
+      <td>${s.lbl}</td>
+      <td><span class="pill">${s.env}</span></td>
+      <td>${s.runs.length}</td>
+      <td>${bar(a)}</td>
+    </tr>`;
+  }).join('');
+
+  // Timeline
+  document.getElementById('ov-tl').innerHTML=suites.map(s=>`
+    <div class="tlrow">
+      <div class="tll">${s.env}<br><span style="font-size:9px;font-weight:400">${s.lbl}</span></div>
+      <div class="tld">${[...s.runs].reverse().map(r=>
+        `<div class="dot ${dc(r.p)}" data-tt="${r.d} | ${r.p!==null?r.p+'%':'N/A'} | ${r.rt}" onmouseenter="showTT(event,this)" onmouseleave="hideTT()"></div>`
+      ).join('')}</div>
+    </div>`).join('')
+  +'<p style="font-size:10px;color:var(--muted);margin-top:8px">← Oldest &nbsp; Newest →</p>';
+}
+
+function showTT(e,el){
+  const t=document.getElementById('tt');
+  t.innerHTML=el.dataset.tt.split(' | ').join('<br>');
+  t.style.display='block';
+  t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY-10)+'px';
+}
+function hideTT(){document.getElementById('tt').style.display='none';}
+document.addEventListener('mousemove',e=>{const t=document.getElementById('tt');if(t.style.display==='block'){t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY-10)+'px';}});
+
+function go(id,el){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('sec-'+id).classList.add('on');
+  el.classList.add('on');
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  cpatsBlock('gc-qas','QAS',D.gc.QAS);
+  cpatsBlock('gc-qat','QAT',D.gc.QAT);
+  cpatsBlock('gc-ppr','PPR',D.gc.PPR);
+  regBlock('gr-qas','QAS',D.gr.QAS);
+  regBlock('gr-qat','QAT',D.gr.QAT);
+  regBlock('gr-ppr','PPR',D.gr.PPR);
+  cpatsBlock('cc-qas','QAS_CN',D.cc.QAS_CN);
+  cpatsBlock('cc-qat','QAT_CN',D.cc.QAT_CN);
+  cpatsBlock('cc-ppr','PPR_CN',D.cc.PPR_CN);
+  regBlock('cr-qas','QAS_CN',D.cr.QAS_CN);
+  regBlock('cr-qat','QAT_CN',D.cr.QAT_CN);
+  regBlock('cr-ppr','PPR_CN',D.cr.PPR_CN);
+  buildOv();
+});
+</script>
+</body>
+</html>
